@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI consulting field kit</title>
+<meta name="claude:search" content="An interactive field kit for people who sell AI and automation work to small and mid-size businesses. Price a build from the owner's own numbers, pick your stage for next steps, browse example deals by price, flip six common myths, and model maintenance revenue, outreach volume and delivery hiring. A blue and white datasheet look with live calculators and charts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a money tool shown to colleagues, dense and exact
+   IDEA an estimator's datasheet, the sheet a contractor fills in on site, applied to selling AI work
+   PICTURE the owner's yearly cost drawn as one long bar, with your quote marked against it, live
+   COLOUR white ground, cobalt title strip and marks, pale cobalt zones, one hot orange for your price; night #0a0d18
+   TYPE Space Grotesk 600 for titles and figures, Inter for text
+   LAYOUT laptop: strip, then calculator inputs left and result right; below, bands of panels. phone: title, result, inputs */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d12,#e9ecf5);--mute:light-dark(#4a5163,#a3abc2);--zone:light-dark(#eef2ff,#121933);--line:light-dark(#d3daf3,#28324f);--acc:light-dark(#1240e0,#7d97ff);--c2:light-dark(#5b7cff,#4a68e8);--c3:light-dark(#a9b9ff,#2c3f9e);--c4:light-dark(#0b0d12,#d9def0);--hot:#ff5a1f;--card:light-dark(#ffffff,#0f1428)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.fig-n{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05}
+h1{font-size:clamp(32px,4.6vw,52px);margin:0;text-wrap:balance;font-weight:600}
+h2{font-size:clamp(26px,3vw,36px);margin:0 0 6px;text-wrap:balance;font-weight:600}
+h3{font-size:19px;margin:0 0 4px;font-weight:600}
+p{margin:0 0 10px;max-width:68ch}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.strip{background:#1240e0;color:#fff;padding-bottom:22px}
+.strip p{color:#dfe6ff;margin-top:12px;font-size:17px}
+.nav{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line)}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;font-weight:500;padding:8px 12px;border-radius:6px}
+.nav a:hover{background:var(--zone)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+.zone{background:var(--zone)}
+.lede{color:var(--mute);margin-bottom:22px}
+.small{font-size:13px;color:var(--mute)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.calc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-size:14px;min-height:40px}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#0a0d18)}
+fieldset{border:0;padding:0;margin:0 0 14px}
+legend{font-weight:600;font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+label{display:block;font-size:13px;color:var(--mute)}
+.num{display:flex;align-items:center;border:1px solid var(--line);border-radius:7px;background:var(--bg);margin-top:3px}
+.num span{padding:0 0 0 10px;color:var(--mute);font-size:15px;white-space:nowrap}
+.num span.u{padding:0 10px 0 0}
+.num input{border:0;background:transparent;width:100%;padding:10px;font-size:16px;font-variant-numeric:tabular-nums}
+.num input:focus{outline:none}
+.num:focus-within{outline:3px solid var(--hot);outline-offset:1px}
+.res{position:sticky;top:64px}
+.big{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:clamp(44px,7vw,80px);line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.bar{display:flex;height:56px;border-radius:6px;overflow:hidden;margin:14px 0 6px;background:var(--zone)}
+.bar div{height:100%;transition:width .4s ease}
+.bar2{position:relative;height:28px;border-radius:6px;background:var(--zone);margin-bottom:6px}
+.bar2 div{position:absolute;inset:0 auto 0 0;background:var(--hot);border-radius:6px;transition:width .4s ease}
+.keys{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mute)}
+.keys b{color:var(--ink);font-weight:600;white-space:nowrap}
+.keys i{width:10px;height:10px;border-radius:2px;display:inline-block;margin-right:5px}
+.quote{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin:18px 0}
+.q{border-top:2px solid var(--ink);padding-top:8px}
+.q .fig-n{font-size:28px;font-weight:600;white-space:nowrap}
+.q.hot{border-color:var(--hot)}
+.script{background:var(--zone);border-radius:8px;padding:14px;font-size:15px}
+.btn{border:1px solid var(--acc);background:var(--acc);color:light-dark(#fff,#0a0d18);border-radius:7px;padding:10px 16px;min-height:44px;font-weight:600;font-size:14px}
+.btn.ghost{background:transparent;color:var(--acc)}
+.stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:18px}
+.stage{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:14px;text-align:left;min-height:76px}
+.stage b{display:block;font-family:"Space Grotesk",sans-serif;font-size:22px;letter-spacing:-.02em}
+.stage span{font-size:13px;color:var(--mute)}
+.stage[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#0a0d18)}
+.stage[aria-pressed=true] span{color:inherit;opacity:.85}
+.todo{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.todo label{display:flex;gap:12px;align-items:flex-start;color:var(--ink);font-size:16px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;cursor:pointer}
+.todo input{width:20px;height:20px;margin-top:2px;accent-color:var(--acc);flex:none}
+.todo input:checked+span{text-decoration:line-through;color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.ladder{display:grid;gap:8px}
+.rung{display:grid;grid-template-columns:2.4em minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:14px;text-align:left;width:100%}
+.rung .n{font-family:"Space Grotesk",sans-serif;font-size:26px;font-weight:600;color:var(--acc)}
+.rung .p{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rung small{display:block;color:var(--mute);font-size:14px}
+.rung[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 4px 0 0 var(--acc)}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.deals{display:grid;gap:2px}
+.deal{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 5.5em;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.deal .t b{display:block;font-size:15px}
+.deal .t span{color:var(--mute)}
+.track{height:14px;background:var(--zone);border-radius:3px;display:flex;overflow:hidden}
+.track .u{background:var(--acc)}.track .m{background:var(--c3)}
+.deal .v{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.myths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.flip{perspective:1200px;border:0;padding:0;background:none;text-align:left;min-height:250px}
+.flip .fc{position:relative;width:100%;height:100%;min-height:250px;transition:transform .55s ease;transform-style:preserve-3d}
+.flip[aria-pressed=true] .fc{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.front{background:var(--card);border:1px solid var(--line)}
+.front q{font-family:"Space Grotesk",sans-serif;font-size:22px;line-height:1.15;letter-spacing:-.01em;font-weight:600;flex:1}
+.back{background:var(--acc);color:light-dark(#fff,#0a0d18);transform:rotateY(180deg);font-size:15px;overflow:auto}
+.face .tag{font-size:13px;font-weight:600;opacity:.8}
+.ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:12px;margin-bottom:16px}
+input[type=range]{width:100%;accent-color:var(--acc);height:32px}
+.rl{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute)}
+.rl b{color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.fig{position:relative;min-height:320px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Inter,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin:14px 0}
+.stat .fig-n{font-size:30px;font-weight:600;white-space:nowrap}
+.stat span{font-size:13px;color:var(--mute)}
+.weeks{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end;height:190px;position:relative;margin-top:8px}
+.weeks .band10{position:absolute;left:0;right:0;background:color-mix(in srgb,var(--acc) 12%,transparent);border-block:1px dashed var(--acc);pointer-events:none}
+.wk{display:flex;flex-direction:column;justify-content:flex-end;height:100%;position:relative;z-index:1}
+.wk div{background:var(--acc);border-radius:3px 3px 0 0;min-height:2px;transition:height .3s}
+.wk.low div{background:var(--c3)}
+.winputs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin-top:4px}
+.winputs input{width:100%;text-align:center;padding:8px 0;border:1px solid var(--line);border-radius:5px;background:var(--bg);font-size:16px}
+.wlab{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;font-size:13px;color:var(--mute);text-align:center}
+.pods{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.pod{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--card)}
+.pod p{font-size:13px;color:var(--mute);margin:0 0 6px}
+.dots{display:flex;flex-wrap:wrap;gap:5px;max-width:170px}
+.dots i{width:22px;height:22px;border-radius:50%;background:var(--acc)}
+.dots i.you{background:var(--ink)}
+.dots i.new{background:transparent;border:2px dashed var(--hot)}
+.dots i.over{background:var(--hot)}
+.warn{border-left:4px solid var(--hot);padding:10px 14px;background:color-mix(in srgb,var(--hot) 10%,transparent);border-radius:0 8px 8px 0;font-size:15px}
+footer{font-size:14px;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:900px){.calc,.two{grid-template-columns:minmax(0,1fr)}.res{position:static}.myths{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.stages{grid-template-columns:repeat(2,minmax(0,1fr))}.myths{grid-template-columns:minmax(0,1fr)}.calc .res{order:-1}.deal{grid-template-columns:minmax(0,1fr) 5em}.deal .track{grid-column:1/-1;grid-row:2}.winputs input{font-size:14px;padding:6px 0}.weeks{height:150px}}
+</style>
+</head>
+<body>
+<header class="strip band" style="padding-bottom:26px">
+  <div class="in">
+    <h1>AI consulting field kit for 2027</h1>
+    <p>For people who sell AI and automation work to small and mid-size businesses. Price off the owner's own numbers, sell the thinking before the build, keep the maintenance, and don't quit in month two.</p>
+  </div>
+</header>
+<nav class="nav" aria-label="Sections">
+  <a href="#calc">Price the job</a><a href="#stage">Your next moves</a><a href="#ladder">Offer ladder and deals</a><a href="#myths">Six myths</a><a href="#stack">Maintenance stacker</a><a href="#outreach">Outreach</a><a href="#capacity">Delivery capacity</a>
+</nav>
+
+<section class="band" id="calc">
+  <div class="in calc">
+    <div class="panel">
+      <h2>What is the problem costing them?</h2>
+      <p class="small">Fill this in on the discovery call, with the owner's numbers, not yours. Start from an industry preset and change what they tell you.</p>
+      <div class="presets" id="presets"></div>
+      <fieldset><legend><i style="background:var(--acc)"></i>Owner's hours lost</legend>
+        <div class="row2">
+          <label>Hours a week on manual work<div class="num"><input id="oh" type="number" min="0" inputmode="decimal"><span class="u">hrs</span></div></label>
+          <label>What an owner hour is worth<div class="num"><span>$</span><input id="or" type="number" min="0" inputmode="decimal"></div></label>
+        </div></fieldset>
+      <fieldset><legend><i style="background:var(--c2)"></i>Staff hours lost</legend>
+        <div class="row2">
+          <label>Hours a week across the team<div class="num"><input id="sh" type="number" min="0" inputmode="decimal"><span class="u">hrs</span></div></label>
+          <label>Loaded hourly cost<div class="num"><span>$</span><input id="sr" type="number" min="0" inputmode="decimal"></div></label>
+        </div></fieldset>
+      <fieldset><legend><i style="background:var(--c3)"></i>Jobs missed</legend>
+        <div class="row2">
+          <label>Missed or dropped a month<div class="num"><input id="mj" type="number" min="0" inputmode="decimal"><span class="u">jobs</span></div></label>
+          <label>Gross profit per job<div class="num"><span>$</span><input id="mp" type="number" min="0" inputmode="decimal"></div></label>
+        </div></fieldset>
+      <fieldset><legend><i style="background:var(--c4)"></i>Bids that went out late</legend>
+        <div class="row2">
+          <label>Late bids a month<div class="num"><input id="lb" type="number" min="0" inputmode="decimal"><span class="u">bids</span></div></label>
+          <label>Profit if won<div class="num"><span>$</span><input id="lp" type="number" min="0" inputmode="decimal"></div></label>
+          <label>Share they'd win if on time<div class="num"><input id="lw" type="number" min="0" max="100" inputmode="decimal"><span class="u">%</span></div></label>
+          <label>Your price as a share of year one cost<div class="num"><input id="cap" type="number" min="5" max="60" inputmode="decimal"><span class="u">%</span></div></label>
+        </div></fieldset>
+    </div>
+    <div class="res">
+      <p class="small" style="margin:0">This is costing them about</p>
+      <div class="big" id="total">$0</div>
+      <p class="small" style="margin:4px 0 0">a year, at 50 working weeks</p>
+      <div class="bar" id="bar" role="img" aria-label="Annual cost by source"></div>
+      <div class="keys" id="keys"></div>
+      <p class="small" style="margin:16px 0 0">Your first year fee, on the same scale</p>
+      <div class="bar2"><div id="feebar"></div></div>
+      <div class="quote" id="quote"></div>
+      <div class="script" id="script"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+        <button class="btn" id="copyq" type="button">Copy the quote summary</button>
+        <button class="btn ghost" id="resetq" type="button">Reset to preset</button>
+      </div>
+      <p class="small" style="margin-top:10px">Presets are rough sample figures to start a conversation. Replace every one with what the owner says. The build is rounded to a specific number on purpose, since $14,800 reads as calculated and $15,000 reads as made up. Maintenance defaults to 10% of the build a month, which matches the build plus monthly examples further down.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band zone" id="stage">
+  <div class="in">
+    <h2>Pick where you are. Here's what to do next.</h2>
+    <p class="lede">Tick things off as you go. Your ticks stay in this browser.</p>
+    <div class="stages" id="stages"></div>
+    <div class="two">
+      <ul class="todo" id="todo"></ul>
+      <div class="panel" id="stagewhy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="ladder">
+  <div class="in two">
+    <div>
+      <h2>Sell the thinking first, then the build</h2>
+      <p class="lede">Agents dropped onto a messy process fail, and owners will pay to avoid that. An owner can't map a business they're buried inside of. So the first sale is a paid map of how the work runs, and every rung after it is its own line on the invoice. Tap a rung to filter the deals.</p>
+      <div class="ladder" id="rungs"></div>
+    </div>
+    <div>
+      <h3>Twenty example deals from 2026</h3>
+      <p class="small">Illustrative deals as described in a public 2026 write-up about AI consulting. They're light on detail and not independently checked. Use them to calibrate, not as quotes. Bars show the first year: upfront in blue, monthly fees in pale blue.</p>
+      <div class="filters" id="filters"></div>
+      <div class="deals" id="deals"></div>
+      <p class="small" id="dealsum" style="margin-top:10px"></p>
+    </div>
+  </div>
+</section>
+
+<section class="band zone" id="myths">
+  <div class="in">
+    <h2>Six things you've been told about AI consulting</h2>
+    <p class="lede">Tap a card to see what people closing steady work tend to do instead.</p>
+    <div class="myths" id="mythgrid"></div>
+  </div>
+</section>
+
+<section class="band" id="stack">
+  <div class="in">
+    <h2 id="stackh">Maintenance fees stack</h2>
+    <p class="lede">A $1,500 monthly fee is $18,000 a year, more than plenty of builds. Every system needs upkeep as the business changes, so every build gets its own maintenance line. Move the sliders to see what two years of that looks like.</p>
+    <div class="ctrls" id="stackctrls"></div>
+    <div class="fig" id="stackfig"><svg id="stacksvg" role="img" aria-label="Monthly revenue over 24 months, build fees and maintenance"></svg></div>
+    <div class="keys" style="margin-top:8px"><span><i style="background:var(--c3)"></i>One-off build fees</span><span><i style="background:var(--acc)"></i>Maintenance, recurring</span></div>
+    <div class="stats" id="stackstats"></div>
+  </div>
+</section>
+
+<section class="band zone" id="outreach">
+  <div class="in two">
+    <div>
+      <h2>Book 5 to 10 sales calls a week</h2>
+      <p class="lede">Before the website, the logo or the content. Whatever volume you think you need, the people who win send more. Plug in your real rates.</p>
+      <div class="ctrls" id="outctrls"></div>
+      <div class="stats" id="outstats"></div>
+      <p class="warn" id="outwarn"></p>
+    </div>
+    <div>
+      <h3>Twelve-week call log</h3>
+      <p class="small">Type the calls you booked each week. The shaded band is 5 to 10. The sample shows a common pattern: a slow second month, then a pickup. Month two is where good operators give up. If calls dry up, try a new angle and keep sending.</p>
+      <div class="weeks" id="weeks"></div>
+      <div class="winputs" id="winputs"></div>
+      <div class="wlab" id="wlab"></div>
+      <p class="small" id="logsum" style="margin-top:10px"></p>
+      <button class="btn ghost" id="clearlog" type="button">Clear the sample and start my own</button>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="capacity">
+  <div class="in two">
+    <div>
+      <h2>Hire delivery before the next campaign</h2>
+      <p class="lede">Past $50K a month, most people have built themselves a job they can't quit. A forward deployed engineer (FDE) runs builds with the client while you sell and keep the relationships. A common rule of thumb is one FDE for every 5 to 10 active clients. Going from 6 clients to 11 feels great until delivery cracks.</p>
+      <div class="ctrls" id="capctrls"></div>
+      <div class="stats" id="capstats"></div>
+      <p class="warn" id="capwarn"></p>
+    </div>
+    <div>
+      <h3 id="caph">Who delivers what</h3>
+      <div class="keys"><span><i style="background:var(--ink)"></i>You deliver</span><span><i style="background:var(--acc)"></i>FDE delivers</span><span><i style="background:var(--hot)"></i>Nobody has room</span></div>
+      <div class="pods" id="pods"></div>
+      <div id="hires" style="margin-top:16px"></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band zone">
+  <div class="in">
+    <p>If you take one thing from this page: keep doing outreach after the first clients land. The people who stall are usually the ones who stopped sending to focus on delivery.</p>
+    <p>Every number on this page that you didn't type is a sample or an illustration. Deal examples come from a public 2026 write-up and aren't verified. Nothing here is financial advice.</p>
+  </div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const usd=n=>'$'+Math.round(n).toLocaleString('en-US');
+const k=n=>n>=1e6?'$'+(n/1e6).toFixed(1).replace(/\.0$/,'')+'M':n>=1000?'$'+(n/1000).toFixed(n>=1e4?0:1).replace(/\.0$/,'')+'K':'$'+Math.round(n);
+const store={get(key,d){try{const v=localStorage.getItem('aik-'+key);return v?JSON.parse(v):d}catch(e){return d}},set(key,v){try{localStorage.setItem('aik-'+key,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- calculator ---------- */
+const PRESETS=[
+ {n:'Roofing',oh:10,or:100,sh:15,sr:30,mj:2,mp:3000,lb:4,lp:3000,lw:20,cap:10},
+ {n:'Home service',oh:8,or:90,sh:20,sr:28,mj:8,mp:400,lb:3,lp:800,lw:30,cap:10},
+ {n:'General contractor',oh:8,or:125,sh:15,sr:40,mj:0.5,mp:12000,lb:2,lp:10000,lw:15,cap:10},
+ {n:'Commercial electric',oh:8,or:110,sh:15,sr:45,mj:1,mp:4000,lb:3,lp:5000,lw:20,cap:10},
+ {n:'Multi-location cleaning',oh:8,or:90,sh:30,sr:22,mj:4,mp:700,lb:2,lp:2000,lw:25,cap:10},
+ {n:'Title and escrow',oh:6,or:120,sh:30,sr:35,mj:8,mp:500,lb:0,lp:0,lw:0,cap:10}];
+const F=['oh','or','sh','sr','mj','mp','lb','lp','lw','cap'];
+let cs=store.get('calc2',{p:0,v:{...PRESETS[0]}});
+const renderPresets=()=>{$('presets').innerHTML=PRESETS.map((p,i)=>`<button class="chip" type="button" data-p="${i}" aria-pressed="${cs.p===i}">${p.n}</button>`).join('')};
+const fill=()=>F.forEach(f=>$(f).value=cs.v[f]);
+const specific=x=>{let r=Math.round(x/100)*100;if(r%1000===0)r-=200;return Math.max(2800,r)};
+let lastSummary='';
+const calc=()=>{
+  F.forEach(f=>{const v=parseFloat($(f).value);cs.v[f]=isNaN(v)||v<0?0:v});
+  const v=cs.v;
+  const parts=[
+    {l:'Owner time',c:'var(--acc)',x:v.oh*v.or*50},
+    {l:'Staff time',c:'var(--c2)',x:v.sh*v.sr*50},
+    {l:'Missed jobs',c:'var(--c3)',x:v.mj*v.mp*12},
+    {l:'Late bids',c:'var(--c4)',x:v.lb*v.lp*(Math.min(v.lw,100)/100)*12}];
+  const tot=parts.reduce((a,p)=>a+p.x,0);
+  $('total').textContent=usd(tot);
+  $('bar').innerHTML=parts.map(p=>`<div style="width:${tot?p.x/tot*100:0}%;background:${p.c}" title="${p.l}"></div>`).join('');
+  $('keys').innerHTML=parts.map(p=>`<span><i style="background:${p.c}"></i>${p.l} <b>${usd(p.x)}</b></span>`).join('');
+  const build=specific(tot*Math.min(v.cap,60)/100);
+  const maint=Math.max(250,Math.round(build*0.1/50)*50);
+  const audit=Math.max(1500,Math.round(build*0.2/500)*500);
+  const yr1=build+maint*12;
+  const pay=tot?build/(tot/12):0;
+  $('feebar').style.width=(tot?Math.min(100,yr1/tot*100):0)+'%';
+  $('quote').innerHTML=`
+   <div class="q"><div class="fig-n">${usd(audit)}</div><span class="small">Paid audit and process map, credited to the build if they go ahead</span></div>
+   <div class="q hot"><div class="fig-n">${usd(build)}</div><span class="small">Build, quoted as this exact figure</span></div>
+   <div class="q"><div class="fig-n">${usd(maint)}<span style="font-size:16px">/mo</span></div><span class="small">Required maintenance, billed as ${usd(maint*12)} a year</span></div>`;
+  const s=tot?`"You told me this is costing you about ${usd(tot)} a year. The build is ${usd(build)}, which pays for itself in about ${pay<1?'less than a month':Math.round(pay)+' month'+(Math.round(pay)===1?'':'s')}. Upkeep is ${usd(maint*12)} a year so it keeps working as the business changes. First step is a ${usd(audit)} process map, so we build on a clean process."`:'Enter the owner\'s numbers to get a quote and a line to say on the call.';
+  $('script').innerHTML=`<b style="display:block;font-size:13px;margin-bottom:4px">Say it like this</b>${s}`;
+  lastSummary=`Annual cost of the problem: ${usd(tot)} (${parts.map(p=>p.l.toLowerCase()+' '+usd(p.x)).join(', ')}).\nPaid audit: ${usd(audit)}\nBuild: ${usd(build)}\nMaintenance: ${usd(maint)}/mo (${usd(maint*12)}/yr)\nFirst year total: ${usd(yr1)}\nPayback on build: about ${pay.toFixed(1)} months`;
+  store.set('calc2',cs);
+};
+renderPresets();fill();calc();
+$('presets').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;cs.p=+b.dataset.p;cs.v={...PRESETS[cs.p]};renderPresets();fill();calc()});
+F.forEach(f=>$(f).addEventListener('input',calc));
+$('resetq').addEventListener('click',()=>{cs.v={...PRESETS[cs.p]};fill();calc()});
+$('copyq').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(lastSummary);e.target.textContent='Copied'}catch(err){e.target.textContent='Copy blocked here'}setTimeout(()=>e.target.textContent='Copy the quote summary',1800)});
+
+/* ---------- stages ---------- */
+const STAGES=[
+ {id:'zero',t:'$0',s:'No client yet',why:'Your whole day is booking calls. Content, a better website and a new logo can wait until you have 5 to 10 sales calls a week. Your first yes will probably come from an owner who is drowning in manual work and happy to pay someone to fix it.',a:[
+  'Book 5 to 10 sales calls a week before touching the website, logo or content',
+  'Max out LinkedIn outreach, or cold email if LinkedIn isn\'t an option',
+  'Work your warm network at the same time',
+  'Lead with a paid audit or process map, not a full build',
+  'Get the owner\'s hours lost, jobs missed and late bids on every call',
+  'Price the first yes off those numbers. Don\'t sell a $15K build for $2.5K']},
+ {id:'first',t:'First clients',s:'Under $20K a month',why:'This is where people cut prices to get case studies and stop doing outreach because delivery feels urgent. One operator who closed a $15K setup plus $1,500 a month while still working a day job says outreach is now 90% of his effort.',a:[
+  'Keep outreach as most of your week, even while delivering',
+  'Put a monthly maintenance fee on every build from day one',
+  'No discounts for case studies. Anchor the price to the owner\'s own numbers',
+  'If month two is slow, change the email angle before you change the plan',
+  'Ask each happy client for one introduction in their trade']},
+ {id:'mid',t:'$20K to $50K',s:'A month',why:'Stop selling one-off projects. Adoption is the scoreboard here: a system nobody uses doesn\'t get renewed and doesn\'t become a case study.',a:[
+  'Quote a specific build total, like $14,800, instead of a round number',
+  'Make maintenance required on every build, billed as an annual fee',
+  'Give every new project its own maintenance line so the fees stack',
+  'Add training so the client\'s team actually uses what you built',
+  'Track weekly usage for each client and fix low adoption before renewal']},
+ {id:'high',t:'$50K+',s:'A month',why:'You\'ve probably built yourself a job you can\'t quit. The next step is a forward deployed engineer who runs builds with the client while you sell and keep the relationships.',a:[
+  'Hire one forward deployed engineer for every 5 to 10 clients',
+  'Plan delivery capacity before the next outreach campaign',
+  'Hand off builds and keep the client relationships yourself',
+  'Write down your audit and build process so a new hire can run it',
+  'Use the capacity planner below before you sign the next three clients']}];
+let st=store.get('stage',{s:0,done:{}});
+const renderStage=()=>{
+  $('stages').innerHTML=STAGES.map((s,i)=>`<button class="stage" type="button" data-s="${i}" aria-pressed="${st.s===i}"><b>${s.t}</b><span>${s.s}</span></button>`).join('');
+  const S=STAGES[st.s];
+  $('todo').innerHTML=S.a.map((a,i)=>{const key=S.id+i;return `<li><label><input type="checkbox" data-k="${key}" ${st.done[key]?'checked':''}><span>${a}</span></label></li>`}).join('');
+  const n=S.a.filter((a,i)=>st.done[S.id+i]).length;
+  $('stagewhy').innerHTML=`<h3>${S.t} ${S.s==='A month'?'a month':'('+S.s.toLowerCase()+')'}</h3><p>${S.why}</p><p class="small" style="margin:0">${n} of ${S.a.length} done</p>`;
+};
+renderStage();
+$('stages').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;st.s=+b.dataset.s;store.set('stage',st);renderStage()});
+$('todo').addEventListener('change',e=>{const k2=e.target.dataset.k;if(!k2)return;st.done[k2]=e.target.checked;store.set('stage',st);renderStage()});
+
+/* ---------- ladder and deals ---------- */
+const RUNGS=[
+ {id:'audit',t:'Paid audit or process redesign',d:'A map of how the work runs, new roles, and where agents go. Sold before anything is built.',p:'$3K to $15K'},
+ {id:'build',t:'Build',d:'The systems themselves: estimating, scheduling, invoicing, proposals, voice agents, assistants.',p:'$5K to $30K'},
+ {id:'maint',t:'Maintenance',d:'Required upkeep on each build as the business changes. One line per project.',p:'$700 to $1.5K/mo'},
+ {id:'retain',t:'Fractional or retainer',d:'Ongoing AI lead or CTO work for companies that want a standing seat.',p:'$1.2K to $5K/mo'},
+ {id:'train',t:'Training and adoption',d:'Getting the client\'s team to use it. No separate price in the sample; most fold it into the build or the maintenance.',p:'Bundled'}];
+const DEALS=[
+ {i:'Healthcare company',g:'Health and finance',r:['build'],u:30000,m:0,d:'6-month build, plus up to $20K in incentives'},
+ {i:'Company, sector not given',g:'Startups and other',r:['retain'],u:0,m:5000,mo:6,d:'Fractional AI work, 6 months at $5K'},
+ {i:'Company doing $150M a year',g:'Startups and other',r:['build'],u:20000,m:0,d:'$20K upfront plus performance pay'},
+ {i:'Home service company',g:'Home and trades',r:['build'],u:20000,m:0,d:'CRM, estimating tool, proposal generator, voice agents'},
+ {i:'Construction company',g:'Construction and industrial',r:['build','maint'],u:15000,m:1500,d:'Estimating system'},
+ {i:'Home service company',g:'Home and trades',r:['build','maint'],u:10000,m:1500,d:'Scheduling system'},
+ {i:'Roofing company',g:'Home and trades',r:['audit'],u:15000,m:0,d:'Process and role redesign, before any agents'},
+ {i:'Tech startup',g:'Startups and other',r:['build'],u:15000,m:0,d:'First AI build, $10K of it upfront'},
+ {i:'Trades company',g:'Home and trades',r:['build','maint'],u:12000,m:0,d:'Invoice system, plus a support contract (fee not given)'},
+ {i:'Home improvement company',g:'Home and trades',r:['build'],u:9000,m:0,d:'One workflow, with a $9K phase 2 lined up'},
+ {i:'Funded startup',g:'Startups and other',r:['retain'],u:0,m:5000,d:'Monthly retainer'},
+ {i:'Equipment company',g:'Construction and industrial',r:['build','maint'],u:7000,m:700,d:'Custom system'},
+ {i:'Marketing agency',g:'Professional services',r:['build'],u:6500,m:0,d:'AI knowledge system'},
+ {i:'Construction company',g:'Construction and industrial',r:['build'],u:6000,m:0,d:'Custom AI assistant for one executive'},
+ {i:'Real estate services company',g:'Professional services',r:['build'],u:5000,m:0,d:'Handles repetitive admin work'},
+ {i:'Home service company',g:'Home and trades',r:['build'],u:5000,m:0,d:'Automation build'},
+ {i:'Two warm-network businesses',g:'Startups and other',r:['build'],u:10000,m:0,d:'$5K each'},
+ {i:'Lead gen company',g:'Professional services',r:['retain'],u:0,m:3800,d:'Fractional CTO work'},
+ {i:'Flooring company',g:'Home and trades',r:['audit'],u:3000,m:0,d:'AI audit'},
+ {i:'Financial advisory firm',g:'Health and finance',r:['retain'],u:0,m:1200,d:'Ongoing AI advisor'}];
+const GROUPS=['All',...new Set(DEALS.map(d=>d.g))];
+let dl={rung:null,g:'All'};
+const y1=d=>d.u+d.m*(d.mo||12);
+const renderDeals=()=>{
+  $('rungs').innerHTML=RUNGS.map((r,i)=>`<button class="rung" type="button" data-r="${r.id}" aria-pressed="${dl.rung===r.id}"><span class="n">${i+1}</span><span><b>${r.t}</b><small>${r.d}</small></span><span class="p">${r.p}</span></button>`).join('');
+  $('filters').innerHTML=GROUPS.map(g=>`<button class="chip" type="button" data-g="${g}" aria-pressed="${dl.g===g}">${g}</button>`).join('')+(dl.rung?`<button class="chip" type="button" data-clear="1">Clear rung filter ✕</button>`:'');
+  const list=DEALS.filter(d=>(dl.g==='All'||d.g===dl.g)&&(!dl.rung||d.r.includes(dl.rung))).sort((a,b)=>y1(b)-y1(a));
+  const max=Math.max(...DEALS.map(y1));
+  $('deals').innerHTML=list.length?list.map(d=>{const up=d.u/max*100,mm=d.m*(d.mo||12)/max*100;
+    const terms=[d.u?usd(d.u)+' upfront':'',d.m?usd(d.m)+'/mo':''].filter(Boolean).join(' + ');
+    return `<div class="deal"><div class="t"><b>${d.i}</b><span>${terms}. ${d.d}</span></div><div class="track" aria-hidden="true"><div class="u" style="width:${up}%"></div><div class="m" style="width:${mm}%"></div></div><div class="v">${k(y1(d))}</div></div>`}).join(''):'<p class="small">No deals in the sample match both filters.</p>';
+  if(list.length){const vals=list.map(y1).sort((a,b)=>a-b);const med=vals.length%2?vals[(vals.length-1)/2]:(vals[vals.length/2-1]+vals[vals.length/2])/2;
+    $('dealsum').textContent=`${list.length} deal${list.length>1?'s':''} shown. Median first-year value ${usd(med)}. ${list.filter(d=>d.m).length} of them carry a monthly fee.`}else $('dealsum').textContent='';
+};
+renderDeals();
+$('rungs').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;dl.rung=dl.rung===b.dataset.r?null:b.dataset.r;renderDeals()});
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.clear)dl.rung=null;else dl.g=b.dataset.g;renderDeals()});
+
+/* ---------- myths ---------- */
+const MYTHS=[
+ ['Your first offer has to be the full build.','Lead with a paid front-end offer, like an audit or a process redesign. One roofing company paid $15K for the thinking alone: a map of how the work runs, new roles, and a plan for where agents go. Agents dropped on a messy process fail, and owners will pay to avoid that.'],
+ ['You\'re too late to AI consulting.','Very few companies have rebuilt anything with agents. 2026 deals happened in roofing, commercial flooring, title and escrow, commercial electric, construction, landscaping, multi-location cleaning and medical. Those owners aren\'t reading about agents online. They\'re too busy doing paperwork by hand.'],
+ ['AI consulting is easy money.','The people who win send far more outreach than you\'d guess. One operator reported $82K collected in 90 days from cold email across 19 verticals. Another says outreach is 90% of his effort. And the call itself sets your price.'],
+ ['Charge less until you have case studies.','The fastest way to stay broke is selling a $15K build for $2.5K or doing it free for a friend. Get the owner\'s numbers on the call: hours lost, jobs missed, bids that went out late. Then the price sits next to a number they already agreed to.'],
+ ['Once the build ships, the money\'s done.','$1,500 a month is $18,000 a year, more than some builds. Systems need upkeep as the business changes, and clients know it. Each new project gets its own maintenance fee, so recurring revenue stacks.'],
+ ['If it isn\'t working by month two, it never will.','Month two is where good operators quit. The operator who collected $82K in 90 days had a $10K second month, around when he changed the email angle that had been booking his calls. Plenty of people who reached $20K a month didn\'t see it in month one, two or three.']];
+$('mythgrid').innerHTML=MYTHS.map((m,i)=>`<button class="flip" type="button" aria-pressed="false" aria-label="Myth ${i+1}: ${m[0]} Tap to flip"><div class="fc"><div class="face front"><span class="tag" style="color:var(--mute)">What you've heard</span><q>${m[0]}</q><span class="small">Tap to flip</span></div><div class="face back"><span class="tag">What works instead</span><span>${m[1]}</span></div></div></button>`).join('');
+$('mythgrid').addEventListener('click',e=>{const b=e.target.closest('.flip');if(b)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true')});
+
+/* ---------- sliders helper ---------- */
+const sliders=(host,defs,state,key,cb)=>{
+  host.innerHTML=defs.map(d=>`<label><span class="rl"><span>${d.l}</span><b id="${key}-${d.k}-v"></b></span><input type="range" id="${key}-${d.k}" min="${d.min}" max="${d.max}" step="${d.st}" value="${state[d.k]}"></label>`).join('');
+  const upd=()=>{defs.forEach(d=>{state[d.k]=parseFloat($(key+'-'+d.k).value);$(key+'-'+d.k+'-v').textContent=d.f(state[d.k])});store.set(key,state);cb()};
+  host.addEventListener('input',upd);upd();
+};
+
+/* ---------- stacker ---------- */
+const sk=store.get('stack',{b:1,p:12000,m:1200,c:2});
+const svg=$('stacksvg');let series=[];
+const drawStack=()=>{
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+  const L=56,R=12,T=16,B=30,cw=W-L-R,ch=H-T-B;
+  const max=Math.max(...series.map(s=>s.b+s.m))||1;
+  const step=max>200000?50000:max>80000?20000:max>40000?10000:5000;
+  const top=Math.ceil(max/step)*step;
+  const bw=cw/series.length;
+  let g='';
+  for(let v=0;v<=top;v+=step){const y=T+ch-v/top*ch;g+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${L-8}" y="${y+4}" text-anchor="end">${k(v)}</text>`}
+  series.forEach((s,i)=>{const x=L+i*bw+bw*.14,w=bw*.72;const hm=s.m/top*ch,hb=s.b/top*ch;
+    g+=`<rect x="${x}" y="${T+ch-hm}" width="${w}" height="${hm}" fill="var(--acc)"/><rect x="${x}" y="${T+ch-hm-hb}" width="${w}" height="${hb}" fill="var(--c3)"/>`;
+    if((i+1)%(W<520?6:3)===0)g+=`<text x="${x+w/2}" y="${H-10}" text-anchor="middle">${W<520?'':'Mo '}${i+1}</text>`});
+  const last=series[series.length-1];
+  g+=`<text x="${L+cw-4}" y="${T+ch-last.m/top*ch-last.b/top*ch-8}" text-anchor="end" style="fill:var(--ink);font-weight:600">${k(last.m)}/mo recurring</text>`;
+  svg.innerHTML=g;
+};
+const stackCalc=()=>{
+  series=[];let mrr=0,sumB=0,sumM=0;
+  for(let i=0;i<24;i++){mrr=mrr*(1-sk.c/100);const b=sk.b*sk.p;series.push({b,m:mrr});sumB+=b;sumM+=mrr;mrr+=sk.b*sk.m}
+  const last=series[23];
+  $('stackh').textContent=`By month 24, maintenance brings in ${usd(last.m)} a month before you sell anything new`;
+  const y2=series.slice(12).reduce((a,s)=>a+s.m,0),y2b=series.slice(12).reduce((a,s)=>a+s.b,0);
+  $('stackstats').innerHTML=`<div class="stat"><div class="fig-n">${usd(last.m*12)}</div><span>Yearly run rate from maintenance at month 24</span></div><div class="stat"><div class="fig-n">${Math.round(y2/(y2+y2b)*100)}%</div><span>Share of year two revenue that is recurring</span></div><div class="stat"><div class="fig-n">${usd(sumB+sumM)}</div><span>Total over 24 months (${usd(sumM)} of it maintenance)</span></div>`;
+  drawStack();
+};
+sliders($('stackctrls'),[
+ {k:'b',l:'New builds a month',min:0.5,max:6,st:0.5,f:v=>v},
+ {k:'p',l:'Average build',min:3000,max:40000,st:500,f:usd},
+ {k:'m',l:'Maintenance per build',min:200,max:3000,st:50,f:v=>usd(v)+'/mo'},
+ {k:'c',l:'Clients who cancel upkeep',min:0,max:10,st:0.5,f:v=>v+'% a month'}],sk,'stack',stackCalc);
+const ro1=new ResizeObserver(drawStack);ro1.observe(svg);
+
+/* ---------- outreach ---------- */
+const oc=store.get('out',{s:40,r:4,b:40,c:20,d:12000});
+const outCalc=()=>{
+  const sends=oc.s*5,calls=sends*oc.r/100*oc.b/100,closes=calls*4.3*oc.c/100;
+  const per=oc.r/100*oc.b/100;
+  const need5=per?Math.ceil(5/5/per):0,need10=per?Math.ceil(10/5/per):0;
+  $('outstats').innerHTML=`<div class="stat"><div class="fig-n">${calls.toFixed(1)}</div><span>Sales calls a week</span></div><div class="stat"><div class="fig-n">${closes.toFixed(1)}</div><span>Deals a month at your close rate</span></div><div class="stat"><div class="fig-n">${usd(closes*oc.d)}</div><span>New revenue a month</span></div>`;
+  $('outwarn').innerHTML=calls<5?`You need about <b>${need5} to ${need10} sends a day</b> to hit 5 to 10 calls a week at these rates. Raise volume, or test a new angle to lift the reply rate.`:calls>10?`You're above 10 calls a week. Check you have the delivery room for what closes (see capacity below).`:`You're in the 5 to 10 band. Hold the volume through month two, when most people ease off.`;
+};
+sliders($('outctrls'),[
+ {k:'s',l:'Messages sent a day',min:5,max:200,st:5,f:v=>v},
+ {k:'r',l:'Reply rate',min:0.5,max:15,st:0.5,f:v=>v+'%'},
+ {k:'b',l:'Replies that book a call',min:5,max:80,st:5,f:v=>v+'%'},
+ {k:'c',l:'Calls that close',min:5,max:50,st:5,f:v=>v+'%'},
+ {k:'d',l:'Average first deal',min:2000,max:30000,st:500,f:usd}],oc,'out',outCalc);
+
+const SAMPLE=[3,5,6,7,4,3,2,4,7,9,10,9];
+let log=store.get('log',SAMPLE.slice());
+const renderLog=(rebuild)=>{
+  const max=Math.max(12,...log);
+  $('weeks').innerHTML=`<div class="band10" style="bottom:${5/max*100}%;height:${5/max*100}%"></div>`+log.map(v=>`<div class="wk ${v<5?'low':''}"><div style="height:${v/max*100}%"></div></div>`).join('');
+  if(rebuild){$('winputs').innerHTML=log.map((v,i)=>`<input type="number" min="0" inputmode="numeric" id="w${i}" value="${v||''}" aria-label="Calls booked in week ${i+1}">`).join('');
+    $('wlab').innerHTML=log.map((v,i)=>`<span>W${i+1}</span>`).join('')}
+  const m=[0,4,8].map(s=>log.slice(s,s+4).reduce((a,b)=>a+b,0));
+  $('logsum').textContent=`Month one ${m[0]} calls, month two ${m[1]}, month three ${m[2]}. ${log.filter(v=>v>=5).length} of 12 weeks in the band.`+(m[1]<m[0]&&m[2]>m[1]?' Month two dipped and month three recovered.':'');
+};
+renderLog(true);
+$('winputs').addEventListener('input',e=>{const i=+e.target.id.slice(1);const v=parseInt(e.target.value,10);log[i]=isNaN(v)||v<0?0:Math.min(v,99);store.set('log',log);renderLog(false)});
+$('clearlog').addEventListener('click',()=>{log=Array(12).fill(0);store.set('log',log);renderLog(true)});
+
+/* ---------- capacity ---------- */
+const cp=store.get('cap',{n:6,a:1,r:7,y:3,f:1,h:2});
+const capCalc=()=>{
+  const need=c=>Math.ceil(Math.max(0,c-cp.y)/cp.r);
+  const now=cp.n,in6=now+cp.a*6;
+  const pods=[{who:'You',cap:cp.y,cls:'you'}];
+  const fdeNeed=need(now);
+  for(let i=0;i<Math.max(cp.f,1);i++)if(i<cp.f)pods.push({who:'FDE '+(i+1),cap:cp.r,cls:''});
+  let left=now;
+  const out=pods.map(p=>{const take=Math.min(left,p.cap);left-=take;return `<div class="pod"><p>${p.who}, ${take} of ${p.cap}</p><div class="dots">${Array.from({length:take},()=>`<i class="${p.cls}"></i>`).join('')}${Array.from({length:p.cap-take},()=>`<i class="new" title="Open slot"></i>`).join('')}</div></div>`});
+  if(left>0)out.push(`<div class="pod"><p>No one has room, ${left}</p><div class="dots">${Array.from({length:left},()=>'<i class="over"></i>').join('')}</div></div>`);
+  $('pods').innerHTML=out.join('');
+  $('caph').textContent=left>0?`${left} client${left>1?'s':''} without a delivery owner today`:'Every client has a delivery owner today';
+  $('capstats').innerHTML=`<div class="stat"><div class="fig-n">${fdeNeed}</div><span>FDEs needed for ${now} clients today</span></div><div class="stat"><div class="fig-n">${need(in6)}</div><span>FDEs needed in 6 months (${in6} clients)</span></div>`;
+  let hires=[],have=cp.f;
+  for(let m=0;m<=12;m++){const n2=need(now+cp.a*m);while(have<n2){have++;hires.push({fde:have,m,start:m-cp.h})}}
+  $('hires').innerHTML=hires.length?`<h3>Hiring plan</h3><ul class="todo">${hires.slice(0,5).map(h=>`<li><label style="cursor:default"><span><b>FDE ${h.fde}</b> needed ${h.m===0?'now':'in month '+h.m}. ${h.start<=0?'Start hiring now.':'Start hiring by month '+h.start+'.'}</span></label></li>`).join('')}</ul>`:'<p class="small">No new hires needed in the next 12 months at this pace.</p>';
+  $('capwarn').innerHTML=fdeNeed>cp.f?`You're short <b>${fdeNeed-cp.f} FDE${fdeNeed-cp.f>1?'s':''}</b> right now. Pause the next campaign or start hiring before you sign more.`:need(in6)>cp.f?`You're fine today. At ${cp.a} new client${cp.a===1?'':'s'} a month you'll need another FDE within 6 months, and hiring takes about ${cp.h} months.`:`Capacity holds for six months at this pace.`;
+};
+sliders($('capctrls'),[
+ {k:'n',l:'Active clients',min:1,max:40,st:1,f:v=>v},
+ {k:'a',l:'New clients a month',min:0,max:5,st:0.5,f:v=>v},
+ {k:'y',l:'Clients you still deliver',min:0,max:6,st:1,f:v=>v},
+ {k:'f',l:'FDEs on the team',min:0,max:6,st:1,f:v=>v},
+ {k:'r',l:'Clients per FDE',min:5,max:10,st:1,f:v=>v},
+ {k:'h',l:'Months to hire and ramp',min:1,max:4,st:1,f:v=>v}],cp,'cap',capCalc);
+}
+</script>
+</body>
+</html>
